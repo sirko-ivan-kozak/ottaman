@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Ivan Sirko — Ваш магазин</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html { height: 100%; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; color: #fff; overflow-x: hidden; }
+    body {
+      background: url('https://www.meme-arsenal.com/memes/45505cef14b0ad89dd7f17932f1050ae.jpg') no-repeat center center fixed;
+      background-size: cover; position: relative;
+    }
+    body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.65); z-index: -1; }
+    header {
+      background: rgba(0,0,0,0.5); padding: 20px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    }
+    .logo { font-size: 28px; font-weight: 700; letter-spacing: 2px; color: #ffdb58; user-select: none; }
+    nav ul { list-style: none; display: flex; gap: 25px; }
+    nav ul li a { color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; transition: color 0.3s ease; user-select: none; }
+    nav ul li a:hover { color: #ffdb58; }
+    .banner {
+      height: 450px; display: flex; flex-direction: column; justify-content: center;
+      padding-left: 60px; max-width: 1200px; margin: 40px auto; text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+    }
+    .banner h1 { font-size: 52px; font-weight: 900; margin-bottom: 20px; letter-spacing: 3px; }
+    .banner p { font-size: 20px; font-weight: 500; max-width: 500px; margin-bottom: 30px; }
+    .btn-primary {
+      display: inline-block; background-color: #ffdb58; color: #222;
+      padding: 14px 32px; font-weight: 700; font-size: 18px;
+      border-radius: 8px; border: none; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(255,219,88,0.7); user-select: none;
+      transition: background-color 0.3s ease; text-transform: uppercase; letter-spacing: 1.5px; max-width: max-content;
+    }
+    .btn-primary:hover { background-color: #f5c700; }
+    .container { max-width: 1200px; margin: 0 auto 80px auto; padding: 0 20px; }
+    #categories ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      padding: 0;
+      list-style: none;
+      margin: 0 auto;
+      max-width: 1000px;
+    }
+    #categories ul li {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    #categories ul li:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffdb58;
+    }
+    #reset-filter {
+      background:#ffdb58; color:#222; border:none; padding:10px 25px;
+      border-radius:8px; font-weight:700; cursor:pointer; transition: background-color 0.3s ease; user-select: none;
+    }
+    #reset-filter:hover { background: #f5c700; }
+    @media (max-width: 768px) {
+      .banner { padding-left: 30px; height: 320px; text-align: center; }
+      .banner h1 { font-size: 32px; letter-spacing: 1.5px; }
+      .banner p { font-size: 16px; max-width: 90%; margin-left: auto; margin-right: auto; }
+      nav ul { gap: 15px; }
+      #categories ul { columns: 1; }
+    }
+  
+.category-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+  margin: 40px auto;
+  max-width: 1200px;
+  padding: 0 20px;
+}
+.category-buttons button {
+  background-color: #ffdb58;
+  color: #222;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+  width: 100%;
+  text-align: center;
+}
+.category-buttons button:hover {
+  background-color: #f5c700;
+}
+
+
+@media (max-width: 768px) {
+  .category-buttons {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    padding: 0 10px;
+  }
+
+  .category-buttons button {
+    font-size: 14px;
+    padding: 12px 10px;
+  }
+}
+
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 20px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .banner {
+    padding: 20px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    width: 100%;
+    text-align: center;
+  }
+
+  form button.btn-primary {
+    width: 100% !important;
+    padding: 14px 20px;
+  }
+}
+
+
+#category-list li {
+  background-size: cover !important;
+  background-position: center !important;
+  position: relative;
+  height: 130px;
+  color: #fff;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 10px;
+  font-weight: bold;
+  font-size: 15px;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+#category-list li:hover {
+  transform: scale(1.03);
+}
+
+#contact-buttons {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 1002;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-button {
+  background-color: #ffdb58;
+  color: #000;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  transition: background-color 0.3s ease;
+}
+
+.contact-button:hover {
+  background-color: #f5c700;
+}
+
+
+/* Mobile tweaks: reduce chat panel overlay */
+@media (max-width:768px){
+  #chat-float { left: auto; right: 12px; bottom: 90px; align-items: flex-end; }
+  #chatPanel { max-height: 70vh; overflow-y: auto; }
+}
+
+/* Floating WhatsApp icon bottom right */
+#whatsapp-float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 4000;
+  width: 56px; height: 56px;
+  background: #25D366; color: #fff; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; box-shadow: 0 8px 20px rgba(0,0,0,.2);
+  cursor: pointer;
+}
+#whatsapp-float a { color: #fff; text-decoration: none; width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
+
+</style>
+
+<style>
+#contact-buttons-container {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 5000;
+}
+#contact-main-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 5001;
+  background: #007BFF;
+  color: #fff;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+</style>
+
+
+<style>
+#contact-main-btn {
+  bottom: 90px !important; /* move above WhatsApp button */
+}
+</style>
+
+</head>
+<body>
+<header>
+<div class="logo">Ivan Sirko</div>
+<nav>
+<ul>
+<li><a href="#about">Про нас</a></li>
+<li><a href="#categories">Категорії</a></li>
+<li><a href="#shop">Магазин</a></li>
+<li><a href="#products">Рекомендовані</a></li>
+<li><a href="#contact">Контакти</a></li>
+</ul>
+</nav>
+</header>
+<section class="banner">
+<h1>Ласкаво просимо до Ivan Sirko</h1>
+<p>Найкращі товари з турботою про ваше здоровʼя та стиль</p>
+<button class="btn-primary" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Перейти до категорій</button>
+</section>
+<section class="container" id="about" style="margin-bottom: 60px; color: #fff;">
+<h2 style="text-align:center; font-weight:700; font-size:32px; color:#ffdb58; margin-bottom: 25px;">Про нас</h2>
+<p style="max-width: 800px; margin: 0 auto; font-size: 18px; line-height: 1.6; text-align: center;">
+    Наша досвідчена команда понад 10 років займається вивченням і реалізацією медичного канабісу.
+    Ми є партнерами провідних європейських компаній і лабораторій.
+    Співпрацюючи з нами, ви отримуєте продукцію преміум-класу для особистого використання та вашого бізнесу.
+  </p>
+</section>
+<div class="category-buttons">
+<button onclick="filterCategory('CBD Олія')">CBD Олія</button>
+<button onclick="filterCategory('Мікродозінг')">Мікродозинг</button>
+<button onclick="filterCategory('Одяг з конопель')">Одяг з конопель</button>
+<button onclick="filterCategory('Взуття із конопель')">Взуття із конопель</button>
+<button onclick="filterCategory('Конопляний текстиль')">Конопляний текстиль</button>
+<button onclick="filterCategory('Косметика з конопель')">Косметика з конопель</button>
+<button onclick="alert('Наш лікар звʼяжеться з вами найближчим часом.')">Безкоштовна консультація лікаря</button>
+</div>
+<section class="container" id="categories" style="margin-bottom: 60px; color: #fff;">
+<h2 style="text-align:center; font-weight:700; font-size:36px; color:#ffdb58; margin-bottom: 35px; text-transform:uppercase; letter-spacing: 2px;">Категорії товарів</h2>
+<ul id="category-list">
+<li data-category="510 аккумуляторы">510 акумулятори</li>
+<li data-category="510 картридж" style="background-image: url('https://kozak-family.com.ua/wp-content/uploads/2024/12/510-cartridge_05-600x600-1.png');">510 картридж</li>
+<li data-category="CBD Канабідіол" style="background-image: url('https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQq6ylzLjaTpjS2sc8ja9schJwMcr9zCCrf2Fcc32ITcc6VpqT6CCy8xbkED-OyPMkd1LPr_V5u');">CBD (КБД) Канабідіол</li>
+<li data-category="CBD CRUD Ivan Sirko" style="background-image: url('https://kozak-family.com.ua/wp-content/uploads/2025/01/yzobrazhenye_viber_2025-03-21_10-05-21-518-300x300.jpg');">CBD CRUD Ivan Sirko(Нафта)</li>
+<li data-category="CBD для тіла" style="background-image: url('https://kozak-family.com.ua/wp-content/uploads/2024/12/cbd-balzam-dlia-hub-6ml-60mh-le-kku-91868971811872-300x300.webp');">CBD для тіла</li>
+<li data-category="CBD желейки" style="background-image: url('https://kozak-family.com.ua/wp-content/uploads/2024/12/88162209545563-600x600.webp');">CBD желейки</li>
+<li data-category="CBD Напої" style="background-image: url('https://www.integralist.club/cdn/shop/files/Frame20237-min.jpg?v=1744976059&amp;width=1346');">CBD Напої</li>
+<li data-category="CBD Олія" style="background-image: url('https://kozak-family.com.ua/wp-content/uploads/2024/12/53263055797375-600x600.webp');">CBD Олія</li>
+<li data-category="CBD олія Ivan Sirko PREMIUM" style="background-image: url('https://kozak-family.com.ua/wp-content/uploads/2024/12/53263055797375-600x600.webp');">CBD олія Ivan Sirko PREMIUM</li>
+<li data-category="CBD олія для тварин" style="background-image: url('https://kozak-family.com.ua/wp-content/uploads/2024/12/46496345729543-300x300.webp');">CBD олія для тварин</li>
+<li data-category="CBD Цукерки" style="background-image: url('https://kozak-family.com.ua/wp-content/uploads/2024/12/cbd-mix-box-nabir-tsukerok-500mg-cbd-69648747132784-600x600.webp');">CBD Цукерки</li>
+<li data-category="CBD+CBG Олія" style="background-image: url('https://kozak-family.com.ua/wp-content/uploads/2024/12/maslo-cbdcbg-oil-20-30-ml-15988979433817-600x600.webp');">CBD+CBG Олія</li>
+<li data-category="CBN" style="background-image: url('https://kozak-family.com.ua/wp-content/uploads/2025/01/cbn-vejp.jpg');">CBN</li>
+<li data-category="CRD">CRD</li>
+<li data-category="H4CBD" style="background-image: url('https://kozak-family.com.ua/wp-content/uploads/2025/01/yzobrazhenye_viber_2025-01-13_11-50-41-868-300x300.jpg');">H4CBD</li>
+<li data-category="Взуття із конопель" style="background-image: url('https://kozak-family.com.ua/wp-content/uploads/2024/12/konopliane-khudi-zhinoche-molochne-25872599519606.webp');">Взуття із конопель</li>
+<li data-category="Гроубоксы" style="background-image: url('https://kozak-family.com.ua/wp-content/uploads/2025/01/grouboks.jpg');">Гроубоксы</li>
+<li data-category="Конопляний текстиль" style="background-image: url('https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQiiZ8wfeR79Tw8BnBsWv1chADYc8fI3aGdU2bQSrT8gj8AM6roRhOk6Qp-Aw');">Конопляний текстиль</li>
+<li data-category="Косметика з конопель" style="background-image: url('https://kozak-family.com.ua/wp-content/uploads/2025/05/2.jpg');">Косметика з конопель</li>
+<li data-category="Мікродозінг" style="background-image: url('https://kozak-family.com.ua/wp-content/uploads/2024/12/blend-mukhomora-amanita-muscariapantherina-140-kapsul-34695126667773-600x600.webp');">Мікродозінг</li>
+<li data-category="Одяг з конопель" style="background-image: url('https://kozak-family.com.ua/wp-content/uploads/2024/12/konopliane-khudi-zhinoche-molochne-25872599519606-600x600.webp');">Одяг з конопель</li>
+<li data-category="семена Datch Passion" style="background-image: url('https://kozak-family.com.ua/wp-content/uploads/2025/03/auto-banana-blaze-1-600x600.webp');">семена Datch Passion</li>
+<li data-category="семена Fast Buds" style="background-image: url('https://kozak-family.com.ua/wp-content/uploads/2025/03/04714734911507658984d10093e46512-300x300.jpeg');">семена Fast Buds</li>
+<li data-category="Семена seed stockers" style="background-image: url('https://kozak-family.com.ua/wp-content/uploads/2025/03/1-2.jpg');">Семена seed stockers</li>
+</ul>
+<div style="text-align:center; margin-top: 20px;">
+<button id="reset-filter">Показати всі товари</button>
+</div>
+</section>
+<section class="container" id="shop" style="margin-bottom: 80px; color:#fff;">
+<h2 style="text-align:center; font-weight:700; font-size:32px; color:#ffdb58; margin-bottom: 25px;">Магазин</h2>
+<!-- Контейнер товаров -->
+<div id="shop-products" style="display:grid; grid-template-columns: repeat(auto-fill,minmax(250px,1fr)); gap:25px; margin-bottom:30px;">
+<!-- Карточки товаров будут добавляться динамически через JS -->
+</div>
+<!-- Пагинация -->
+<div id="pagination" style="text-align:center; margin-top:30px;">
+<!-- Кнопки страниц будут добавляться JS -->
+</div>
+</section>
+<script>
+  // ==== Список товаров (название, цена, изображение, категория) ====
+  const allProducts = [{name:"CBD Масло 5%", price: 899, img:"https://cdn.kasta.ua/image/1035/s3/e/68/1be/10227134/29376757/29376757_original.jpeg", category:"CBD Олія"},
+    {name:"CBD Масло 10%", price: 1299, img:"https://magic-seed.com.ua/image/cache/catalog/magic-seed/cbd/maslo/cbd-maslo-10-protsentov-broad-spectrum-gold-10-ml/cbd-oliya-10-vidsotkiv-broad-spectrum-gold-10-ml-magic-seed-1000x1000.jpeg", category:"CBD Олія"},
+    {name:"CBD Олія для тварин", price: 999, img:"https://practik.ua/wp-content/uploads/2025/04/cbd__10__practik_sup-450x338.png.pagespeed.ce.R6KF3x6lR0.png", category:"CBD олія для тварин"},
+    {name:"CBD Крем для тіла", price: 699, img:"https://u.makeup.com.ua/600x600/ctysimwcjzpo.jpg", category:"CBD для тіла"},
+    {name:"CBD желейки", price: 599, img:"https://uatrava.net/image/cache/catalog/image/cache/catalog/products/CBD/justcbd-gummies-1000mg-500mg-uatrava-0-600x600.webp", category:"CBD желейки"},
+    {name:"CBD Напій", price: 129, img:"https://hempfactor.ua/content/images/24/536x536l50nn0/88685048617380.jpeg", category:"CBD Напої"},
+    {name:"H4CBD Vape", price: 1399, img:"https://uatrava.net/image/catalog/products/CBD/Euphoria%20H4CBD%20Disposable%20Vape%20Pen%20Mango,%202%20ml(1).png", category:"H4CBD"},
+    {name:"Взуття з конопель", price: 1699, img:"https://ukr.shoes/Media/shoes-ukraine/Коноплі/зображення_viber_2023-03-24_08-29-43-644.jpg", category:"Взуття із конопель"},
+    {name:"Конопляний текстиль", price: 499, img:"https://ua.vesnyanka.com/wp-content/uploads/2022/06/konoplya-1024x536.jpg", category:"Конопляний текстиль"},
+    {name:"Косметика з конопель", price: 799, img:"https://israel-cosmetics.com.ua/uploads/CatalogueImage/крем%20конопляный_27716_1630506958.jpg", category:"Косметика з конопель"},
+    {name:"Мікродозінг", price: 299, img:"https://dikoros-ua.com/content/uploads/images/yaki-naturalni-kharchovi-dobavky-zdatni-pokraschyty-samopochuttya-2.jpg", category:"Мікродозінг"},
+    {name:"Футболка Kozak", price: 499, img:"https://maikasoft.com.ua/image/cache/catalog/goods/sirko.futbolka.W.black.-950x1120.jpg", category:"Одяг з конопель"},
+    {name:"Натуральная косметика", price: 799, img:"https://www.megatour.cz/news/wp-content/uploads/2015/01/Kanapiu_kosmetika_Cannaderm-520x278.png", category:"Косметика з конопель"},
+    {name:"CBD Олія Ivan Sirko PREMIUM", price: 1999, img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRepqnMselknyzok110rx_TGjpAIz87KfEXgQ&s", category:"CBD олія Ivan Sirko PREMIUM"},
+    {name:"CBD+CBG Олія", price: 1599, img:"https://hempfactor.ua/content/images/4/1500x1500l80tl20/maslo-cbdcbg-oil-20-30-ml-15988979433817.jpg", category:"CBD+CBG Олія"},
+    {name:"CBN Олія", price: 1799, img:"https://images.prom.ua/5874782180_w600_h600_5874782180.jpg", category:"CBN"},
+    
+    {name:"CBN Олія", price: 1799, img:"https://images.prom.ua/5874782180_w600_h600_5874782180.jpg", category:"CBD Олія"},
+    {name:"CRD Олія", price: 1699, img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3hJkus8dHb0lVUN7a0nbRRCQxx-80LNcS0Q&s", category:"CBD Олія"},
+    {name:"Гроубокс", price: 4599, img:"https://hydroponics.in.ua/image/cache/catalog/grouboks/set120-basic-120x120-800x800.jpg", category:"CBD Олія"},
+    {name:"Семена Dutch Passion", price: 799, img:"https://420.com.ua/image/catalog/foto-pachki-4-20/dutch-passion/img_7994.jpg", category:"CBD Олія"},
+    {name:"Семена Fast Buds", price: 699, img:"https://konoplisemena.com/image/catalog/slider/fast-buds.m-2.jpg", category:"CBD Олія"},
+    {name:"Семена Seed Stockers", price: 599, img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpVFysh89uSbbN6ZJoNVFza3F4mrXAWzGdIg&s", category:"CBD Олія"}];
+
+  const productsPerPage = 8;
+  let currentPage = 1;
+
+  function displayProducts(page=1) {
+    const start = (page-1)*productsPerPage;
+    const end = start + productsPerPage;
+    const productsToShow = allProducts.slice(start, end);
+
+    const container = document.getElementById('shop-products');
+    container.innerHTML = '';
+
+    productsToShow.forEach(product => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.dataset.category = product.category;
+      card.style.cssText = "background:rgba(255,255,255,0.1);border-radius:12px;padding:20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.4);";
+      card.innerHTML = `
+        <img src="${product.img}" alt="${product.name}" style="width:100%;border-radius:8px; margin-bottom:15px;">
+        <h3 style="margin-bottom:10px;font-size:18px;">${product.name}</h3>
+        <p style="margin-bottom:10px;font-size:16px;font-weight:700;">${product.price} грн</p>
+        <button class="btn-primary" style="padding:10px 20px;font-size:16px;" onclick="addToCart('${product.name}')">До кошика</button>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function setupPagination() {
+    const pageCount = Math.ceil(allProducts.length / productsPerPage);
+    const pagination = document.getElementById('pagination');
+    pagination.innerHTML = '';
+
+    for(let i=1;i<=pageCount;i++){
+      const btn = document.createElement('button');
+      btn.textContent = i;
+      btn.style.cssText = "margin:5px; padding:8px 15px; border:none; border-radius:5px; background:#ffdb58; cursor:pointer; font-weight:700;";
+      btn.addEventListener('click', ()=> {
+        currentPage = i;
+        displayProducts(currentPage);
+        highlightPage(i);
+      });
+      pagination.appendChild(btn);
+    }
+    highlightPage(1);
+  }
+
+  function highlightPage(pageNum){
+    Array.from(document.getElementById('pagination').children).forEach((btn, index)=>{
+      btn.style.background = (index+1 === pageNum) ? '#f5c700' : '#ffdb58';
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', ()=>{
+    displayProducts();
+    setupPagination();
+  });
+
+function filterCategory(category) {
+  const cards = document.querySelectorAll('#shop-products .product-card');
+  cards.forEach(card => {
+    card.style.display = (card.dataset.category === category) ? '' : 'none';
+  });
+}
+
+</script>
+<section class="container" id="contact" style="margin-bottom: 80px;">
+<h2 style="text-align:center; font-weight:700; font-size:32px; color:#ffdb58; margin-bottom: 25px;">Контакти</h2>
+<form onsubmit="submitForm(event)" style="max-width: 500px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; color:#fff;">
+<input name="name" placeholder="Ваше імʼя" required="" style="padding: 12px; border-radius: 8px; border: none; font-size: 16px;" type="text"/>
+<input name="email" placeholder="Ваш email" required="" style="padding: 12px; border-radius: 8px; border: none; font-size: 16px;" type="email"/>
+<textarea name="message" placeholder="Повідомлення" required="" rows="5" style="padding: 12px; border-radius: 8px; border: none; font-size: 16px;"></textarea>
+<button class="btn-primary" style="align-self: center; width: 140px;" type="submit">Надіслати</button>
+</form>
+</section>
+<button id="cart-button" onclick="toggleCart()">🛒 <span id="cart-count">0</span></button>
+<div id="cart" style="display:none; position:fixed; top:80px; right:20px; background:#222; padding:20px; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,0.6); width:300px; z-index:1001;">
+<h3 style="margin-bottom:15px;">Кошик</h3>
+<ul id="cart-items" style="list-style:none; margin-bottom:20px;"></ul>
+<div id="cart-total" style="margin-bottom:15px; font-weight:700;">Разом: 0 грн</div>
+<button class="btn-primary" id="checkout-btn" onclick="checkout()" style="width:100%; margin-bottom:10px;">Оформити замовлення</button>
+<button class="btn-primary" id="close-cart-btn" onclick="toggleCart()" style="width:100%; background:#ccc; color:#000;">Закрити</button>
+</div>
+<footer style="text-align:center; padding:20px; background:rgba(0,0,0,0.5); margin-top:60px;">
+  © 2025 Ivan Sirko. Всі права захищені.
+</footer>
+<script>
+  const cartKey = 'kozakFamilyCart';
+
+  function getCart() {
+    return JSON.parse(localStorage.getItem(cartKey)) || {};
+  }
+
+  function saveCart(cart) {
+    localStorage.setItem(cartKey, JSON.stringify(cart));
+  }
+
+  function updateCartUI() {
+    const cart = getCart();
+    const cartItemsElem = document.getElementById('cart-items');
+    const cartCountElem = document.getElementById('cart-count');
+    const cartTotalElem = document.getElementById('cart-total');
+
+    cartItemsElem.innerHTML = '';
+    let totalCount = 0;
+    let totalPrice = 0;
+
+    if (Object.keys(cart).length === 0) {
+      cartItemsElem.innerHTML = '<li>Кошик пуста</li>';
+      cartCountElem.textContent = '0';
+      cartTotalElem.textContent = 'Разом: 0 грн';
+      return;
+    }
+
+    for (const [productName, item] of Object.entries(cart)) {
+      totalCount += item.quantity;
+      totalPrice += item.price * item.quantity;
+
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <span>${productName} x${item.quantity}</span>
+        <span>${item.price * item.quantity} грн</span>
+        <button onclick="removeFromCart('${productName}')" style="margin-left:10px; padding:3px 8px;">Удалить</button>
+      `;
+      cartItemsElem.appendChild(li);
+    }
+
+    cartCountElem.textContent = totalCount;
+    cartTotalElem.textContent = \`Разом: \${totalPrice} грн\`;
+  }
+
+  function addToCart(productName) {
+    const product = allProducts.find(p => p.name === productName);
+    const cart = getCart();
+
+    if (cart[productName]) {
+      cart[productName].quantity += 1;
+    } else {
+      cart[productName] = {
+        quantity: 1,
+        price: product.price
+      };
+    }
+
+    saveCart(cart);
+    updateCartUI();
+    alert(\`Товар "\${productName}" добавлен в корзину.\`);
+  }
+
+  function removeFromCart(productName) {
+    const cart = getCart();
+    if (cart[productName]) {
+      delete cart[productName];
+      saveCart(cart);
+      updateCartUI();
+    }
+  }
+
+  function toggleCart() {
+    const cartElem = document.getElementById('cart');
+    cartElem.style.display = cartElem.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function checkout() {
+    const cart = getCart();
+    if (Object.keys(cart).length === 0) {
+      alert('Ваш кошик порожній.');
+      return;
+    }
+
+    let summary = 'Ваше замовлення:\\n';
+    let total = 0;
+    for (const [name, item] of Object.entries(cart)) {
+      summary += \`\${name} x\${item.quantity} - \${item.price * item.quantity} грн\\n\`;
+      total += item.price * item.quantity;
+    }
+    summary += \`Разом: \${total} грн\\n\\nДякуємо за замовлення! Ми звʼяжемося з вами для підтвердження.\`;
+
+    alert(summary);
+    localStorage.removeItem(cartKey);
+    updateCartUI();
+    toggleCart();
+  }
+
+  function submitForm(event) {
+    event.preventDefault();
+    alert('Дякуємо за ваше повідомлення! Ми звʼяжемося з вами найближчим часом.');
+    event.target.reset();
+  }
+
+  // Фильтрация по категориям
+  document.addEventListener('DOMContentLoaded', () => {
+    updateCartUI();
+
+    const categoryList = document.getElementById('category-list');
+    const resetFilterBtn = document.getElementById('reset-filter');
+
+    categoryList.addEventListener('click', (event) => {
+      const target = event.target;
+      if (target.tagName.toLowerCase() === 'li' && target.dataset.category) {
+        const selectedCategory = target.dataset.category;
+        const shopCards = document.querySelectorAll('#shop-products .product-card');
+
+        shopCards.forEach(card => {
+          if (card.dataset.category === selectedCategory) {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
+    });
+
+    resetFilterBtn.addEventListener('click', () => {
+      document.querySelectorAll('#shop-products .product-card').forEach(card => {
+        card.style.display = '';
+      });
+    });
+  });
+
+function filterCategory(category) {
+  const cards = document.querySelectorAll('#shop-products .product-card');
+  cards.forEach(card => {
+    card.style.display = (card.dataset.category === category) ? '' : 'none';
+  });
+}
+
+</script>
+
+
+
+<!-- ========== ДОБАВЛЕНИЕ: чат, мини-корзина, отзывы, тема, избранное ========== -->
+<style>
+/* Chat button & panel */
+#chat-float {
+  position: fixed;
+  left: 18px;
+  bottom: 120px;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+.chat-main-btn {
+  width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;border:none;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 8px 20px rgba(0,0,0,.2);cursor:pointer;
+}
+.chat-panel {
+  width:320px; max-width:92vw; background:linear-gradient(180deg,#fff,#f7f7f9); color:#111; border-radius:12px; box-shadow:0 12px 30px rgba(0,0,0,.2); padding:12px; display:none;
+}
+.chat-panel h4{margin:0 0 8px 0;font-size:16px}
+.chat-options{display:flex;flex-direction:column;gap:8px}
+.chat-option-btn{background:#222;color:#fff;padding:8px 10px;border-radius:8px;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+
+/* Built-in mini chat UI */
+#mini-chat { display:none; flex-direction:column; gap:8px; }
+#mini-chat .messages { height:200px; overflow:auto; border:1px solid #eee; padding:8px; background:#fff; border-radius:8px; }
+#mini-chat .messages .msg { margin-bottom:8px; padding:6px 8px; border-radius:8px; max-width:80%; }
+#mini-chat .msg.user { background:#e6f7ff; align-self:flex-end; }
+#mini-chat .msg.bot { background:#f1f1f1; align-self:flex-start; }
+#mini-chat form { display:flex; gap:8px; }
+
+/* Mini cart slider */
+#mini-cart-slider {
+  position: fixed;
+  right: -360px;
+  top: 80px;
+  width: 340px;
+  max-width: 90vw;
+  height: calc(100vh - 160px);
+  background: #111;
+  color: #fff;
+  border-radius:12px 0 0 12px;
+  box-shadow: -12px 0 30px rgba(0,0,0,.4);
+  z-index: 2500;
+  padding: 14px;
+  transition: right .35s cubic-bezier(.2,.9,.2,1);
+  display:flex; flex-direction:column;
+}
+#mini-cart-slider.open { right: 0; }
+#mini-cart-slider h3 { margin:0 0 10px 0; color:#ffdb58; }
+#mini-cart-slider ul { list-style:none; padding:0; margin:0; overflow:auto; flex:1 1 auto; }
+#mini-cart-slider li { display:flex; justify-content:space-between; gap:8px; padding:8px; border-bottom:1px solid rgba(255,255,255,0.06); align-items:center; }
+#mini-cart-slider .mini-actions { display:flex; gap:8px; margin-top:10px; }
+
+/* Favorites hearts */
+.favorite-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: rgba(255,255,255,0.9);
+  color: #ff3b6f;
+  border-radius: 50%;
+  width:36px;height:36px; display:flex; align-items:center; justify-content:center;
+  font-weight:700; cursor:pointer; box-shadow:0 6px 16px rgba(0,0,0,.15);
+  transform: scale(0.98); transition: transform .15s ease;
+}
+.favorite-btn.active { background:#ff3b6f; color:#fff; transform: scale(1.05); }
+
+/* Reviews block */
+#reviews { max-width:1100px; margin:40px auto; color:#fff; padding:20px; }
+.review-card { background: rgba(255,255,255,0.05); padding:14px; border-radius:10px; margin:12px 0; box-shadow:0 8px 20px rgba(0,0,0,.3); transition: transform .35s ease, opacity .35s ease; opacity:.0; transform: translateY(12px); }
+.review-card.show { opacity:1; transform: translateY(0); }
+.review-card h4 { margin-bottom:6px; color:#ffdb58; }
+
+/* Super theme: animated sky */
+#sky-anim { position: fixed; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index: -2; transition: opacity .6s ease; }
+.sky-sun, .sky-moon { position:absolute; width:120px; height:120px; border-radius:50%; top:8%; right:8%; box-shadow: 0 20px 60px rgba(0,0,0,.2); transform: translateY(0); transition: transform 1s ease; }
+.sky-sun { background: radial-gradient(circle at 30% 30%, #fff7b2, #ffd23b); }
+.sky-moon { background: radial-gradient(circle at 35% 35%, #fff, #dfe9f3); display:none; }
+body.super-theme .sky-moon { display:block; }
+body.super-theme .sky-sun { display:none; }
+/* moving clouds */
+.cloud { position:absolute; top:18%; left:-20%; width:300px; height:110px; background: rgba(255,255,255,0.08); border-radius:60px; filter: blur(6px); animation:cloudMove 40s linear infinite; }
+@keyframes cloudMove { 0% { left:-30%; } 100% { left:120%; } }
+
+/* small responsive tweaks */
+@media (max-width:768px){
+  #chat-float { left: 12px; bottom: 90px; }
+  #mini-cart-slider { width: 92vw; right: -100%; }
+  #mini-cart-slider.open { right: 0; }
+  .chat-panel { width: 92vw; }
+}
+</style>
+
+<!-- Floating Chat -->
+<div id="chat-float" aria-hidden="false">
+  <button class="chat-main-btn" id="chatMainBtn" title="Чат">💬</button>
+  <div class="chat-panel" id="chatPanel" role="dialog" aria-hidden="true" aria-label="Чат з підтримкою">
+    <h4>Зв'язок</h4>
+    <div class="chat-options" id="chatOptions">
+      <a class="chat-option-btn" target="_blank" href="https://t.me/Pr0st0_Boginia">Telegram</a>
+      <a class="chat-option-btn" target="_blank" href="https://wa.me/380XXXXXXXXX" id="waLink">WhatsApp</a>
+      <button class="chat-option-btn" id="openMiniChat">Вбудований чат</button>
+    </div>
+    <div id="mini-chat">
+      <div class="messages" id="chatMessages"></div>
+      <form id="chatForm">
+        <input name="q" placeholder="Напиши повідомлення..." style="flex:1;padding:8px;border-radius:8px;border:1px solid #ddd">
+        <button style="padding:8px 12px;border-radius:8px;background:#222;color:#fff;border:none">Відправити</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Mini cart slider -->
+<div id="mini-cart-slider" aria-hidden="true">
+  <h3>Кошик</h3>
+  <ul id="mini-cart-items"></ul>
+  <div class="mini-actions">
+    <div id="mini-cart-total" style="font-weight:700;color:#ffdb58">Разом: 0 грн</div>
+    <div style="flex:1"></div>
+    <button class="btn-primary" id="mini-checkout">Оформити</button>
+  </div>
+</div>
+
+<!-- Favorites panel (hidden) -->
+<div id="favorites-panel" style="display:none; position:fixed; left:18px; top:18px; z-index:3001; background:rgba(0,0,0,0.6); color:#fff; padding:10px; border-radius:8px;">
+  <strong>Обране</strong>
+  <ul id="favorites-list" style="margin-top:8px;"></ul>
+</div>
+
+<!-- Reviews block added -->
+<section id="reviews" aria-label="Відгуки покупців">
+  <h2 style="text-align:center; font-weight:700; font-size:28px; color:#ffdb58; margin-bottom:12px">Відгуки покупців</h2>
+  <div class="review-card" data-review-id="1">
+    <h4>Олена</h4>
+    <p>Замовляла CBD олію — дуже задоволена. Доставка була швидкою, якість на висоті!</p>
+  </div>
+  <div class="review-card" data-review-id="2">
+    <h4>Михайло</h4>
+    <p>Добротно зібраний асортимент. Є що підібрати для тестування. Рекомендую.</p>
+  </div>
+  <div class="review-card" data-review-id="3">
+    <h4>Ірина</h4>
+    <p>Супер консультація лікаря, усі питання вирішили. Дякую!</p>
+  </div>
+</section>
+
+<!-- Sky animation container -->
+<div id="sky-anim" aria-hidden="true">
+  <div class="sky-sun"></div>
+  <div class="sky-moon"></div>
+  <div class="cloud" style="top:25%;animation-duration:50s;opacity:.35"></div>
+  <div class="cloud" style="top:45%;animation-duration:60s;opacity:.25;left:-40%"></div>
+</div>
+
+<script>
+/* ======= Chat behavior ======= */
+(function(){
+  const main = document.getElementById('chatMainBtn');
+  const panel = document.getElementById('chatPanel');
+  const mini = document.getElementById('mini-chat');
+  const openMini = document.getElementById('openMiniChat');
+  const chatMessages = document.getElementById('chatMessages');
+  const chatForm = document.getElementById('chatForm');
+
+  function showPanel(show){
+    panel.style.display = show ? 'block' : 'none';
+    panel.setAttribute('aria-hidden', show ? 'false' : 'true');
+  }
+
+  main.addEventListener('click', ()=> showPanel(panel.style.display !== 'block'));
+
+  openMini.addEventListener('click', ()=> {
+    mini.style.display = mini.style.display === 'flex' ? 'none' : 'flex';
+    // focus input
+    setTimeout(()=> chatForm.querySelector('input[name=q]').focus(), 100);
+  });
+
+  // Simple built-in chatbot (rule-based, not external AI)
+  function botReply(text){
+    const lc = text.toLowerCase();
+    if(lc.includes('добр')||lc.includes('прив')) return "Привіт! Як можу допомогти?";
+    if(lc.includes('доставка')) return "Доставка 1-3 робочих дні по Україні.";
+    if(lc.includes('ціна')||lc.includes('скільки')) return "Ціни вказані на сайті поруч із товаром.";
+    if(lc.includes('консультація')) return "Можемо зв'язати з нашим лікарем — натисніть 'Безкоштовна консультація' вгорі.";
+    return "Вибачте, я поки що відповідаю автоматично. Наш оператор зв'яжеться з вами найближчим часом.";
+  }
+
+  chatForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const input = this.q;
+    const val = input.value.trim();
+    if(!val) return;
+    // add user msg
+    const um = document.createElement('div'); um.className='msg user'; um.textContent = val;
+    chatMessages.appendChild(um);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    input.value = '';
+    // bot reply after slight delay
+    setTimeout(()=>{
+      const bm = document.createElement('div'); bm.className='msg bot'; bm.textContent = botReply(val);
+      chatMessages.appendChild(bm);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }, 700);
+  });
+})();
+
+/* ======= Mini-cart slider behavior and integration with existing cart ======= */
+(function(){
+  const slider = document.getElementById('mini-cart-slider');
+  const list = document.getElementById('mini-cart-items');
+  const total = document.getElementById('mini-cart-total');
+  const checkoutBtn = document.getElementById('mini-checkout');
+  const originalAdd = window.addToCart;
+
+  function renderMiniCart(){
+    const cart = JSON.parse(localStorage.getItem('kozakFamilyCart')||'{}');
+    list.innerHTML='';
+    let totalPrice = 0;
+    if(Object.keys(cart).length===0){
+      list.innerHTML = '<li>Кошик порожній</li>';
+    } else {
+      for(const [name,item] of Object.entries(cart)){
+        const li = document.createElement('li');
+        li.innerHTML = `<div style="flex:1">${name} x${item.quantity}</div><div style="min-width:70px;text-align:right">${item.price*item.quantity} грн</div>`;
+        list.appendChild(li);
+        totalPrice += item.price*item.quantity;
+      }
+    }
+    total.textContent = 'Разом: '+totalPrice+' грн';
+  }
+
+  // override addToCart to also open slider
+  if(typeof originalAdd === 'function'){
+    window.addToCart = function(productName){
+      originalAdd(productName);
+      renderMiniCart();
+      slider.classList.add('open');
+    }
+  }
+
+  // expose toggle for manual open/close
+  window.toggleMiniCart = function(force){
+    if(typeof force === 'boolean') slider.classList.toggle('open', force);
+    else slider.classList.toggle('open');
+    renderMiniCart();
+  }
+
+  // checkout from mini
+  checkoutBtn.addEventListener('click', ()=>{
+    // simply forward to existing checkout()
+    if(typeof checkout === 'function') checkout();
+    slider.classList.remove('open');
+  });
+
+  // keep in sync on load
+  document.addEventListener('DOMContentLoaded', renderMiniCart);
+  // also when cart UI updates (monkey patch updateCartUI to call renderMiniCart)
+  const originalUpdate = window.updateCartUI;
+  if(typeof originalUpdate === 'function'){
+    window.updateCartUI = function(){
+      originalUpdate();
+      renderMiniCart();
+    }
+  }
+})();
+
+
+/* ======= Favorites system (localStorage) ======= */
+(function(){
+  function loadFavorites(){ return JSON.parse(localStorage.getItem('sirkoFavorites')||'{}'); }
+  function saveFavorites(obj){ localStorage.setItem('sirkoFavorites', JSON.stringify(obj)); }
+
+  function toggleFavorite(name, btn){
+    const fav = loadFavorites();
+    if(fav[name]) { delete fav[name]; btn.classList.remove('active'); }
+    else { fav[name] = true; btn.classList.add('active'); }
+    saveFavorites(fav);
+    renderFavoritesList();
+  }
+
+  function renderFavoritesList(){
+    const favPanel = document.getElementById('favorites-list');
+    if(!favPanel) return;
+    const fav = loadFavorites();
+    favPanel.innerHTML = '';
+    for(const name of Object.keys(fav)){
+      const li = document.createElement('li');
+      li.textContent = name;
+      favPanel.appendChild(li);
+    }
+  }
+
+  // Insert favorite buttons into product cards after they are created
+  function addHeartsToCards(){
+    const cards = document.querySelectorAll('#shop-products .product-card');
+    const fav = loadFavorites();
+    cards.forEach(card=>{
+      if(card.querySelector('.favorite-btn')) return; // don't duplicate
+      const title = card.querySelector('h3') ? card.querySelector('h3').textContent.trim() : null;
+      if(!title) return;
+      const btn = document.createElement('button');
+      btn.className = 'favorite-btn';
+      btn.innerHTML = '❤';
+      if(fav[title]) btn.classList.add('active');
+      btn.addEventListener('click', (e)=>{
+        e.stopPropagation();
+        toggleFavorite(title, btn);
+      });
+      // make sure product-card is positioned relative for absolute placement
+      card.style.position = 'relative';
+      card.appendChild(btn);
+    });
+  }
+
+  // Run after products are rendered and on pagination change
+  document.addEventListener('DOMContentLoaded', ()=>{
+      // Try to add hearts after initial display (displayProducts is called in original script)
+    try { setTimeout(addHeartsToCards, 600); } catch(e){ console && console.log && console.log('fav init err', e); }
+    // Observe shop-products for new cards
+    const container = document.getElementById('shop-products');
+    if(container){
+      const obs = new MutationObserver(()=> addHeartsToCards());
+      obs.observe(container, {childList:true, subtree:true});
+    }
+    renderFavoritesList();
+  });
+
+  // Also allow opening favorites panel via longpress on logo
+  const logo = document.querySelector('.logo');
+  if(logo){
+    let pressTimer;
+    logo.addEventListener('touchstart', ()=>{ pressTimer = setTimeout(()=> {
+      const panel = document.getElementById('favorites-panel');
+      panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+    }, 600); });
+    logo.addEventListener('touchend', ()=> clearTimeout(pressTimer));
+  }
+})();
+
+
+/* ======= Reviews reveal animation ======= */
+(function(){
+  const rc = document.querySelectorAll('#reviews .review-card');
+  function reveal(){
+    rc.forEach((c,i)=> setTimeout(()=> c.classList.add('show'), i*200));
+  }
+  // reveal when in viewport
+  function onScroll(){
+    const el = document.getElementById('reviews');
+    if(!el) return;
+    const rect = el.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 100) { reveal(); window.removeEventListener('scroll', onScroll); }
+  }
+  window.addEventListener('scroll', onScroll);
+  document.addEventListener('DOMContentLoaded', onScroll);
+})();
+
+
+/* ======= Super theme toggle (sun/moon) integration ======= */
+(function(){
+  const themeToggle = document.getElementById('theme-toggle');
+  if(!themeToggle) return;
+  themeToggle.addEventListener('click', ()=>{
+    // toggle super-theme class in addition to existing light-mode
+    document.body.classList.toggle('super-theme');
+    // also keep accessibility preference for super-theme
+    if(document.body.classList.contains('super-theme')) localStorage.setItem('superTheme','1'); else localStorage.removeItem('superTheme');
+  });
+  // restore on load
+  if(localStorage.getItem('superTheme')) document.body.classList.add('super-theme');
+})();
+
+</script>
+
+<!-- ========== КОНЕЦ ДОБАВЛЕНИЙ ========== -->
+
+
+<div id="whatsapp-float">
+  <a href="https://wa.me/380XXXXXXXXX" target="_blank" aria-label="Чат у WhatsApp">📱</a>
+</div>
+
+
+<div id="contact-buttons-container">
+<!-- Existing contact buttons should be moved here manually if needed -->
+</div>
+<div id="contact-main-btn">+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var mainBtn = document.getElementById('contact-main-btn');
+  var container = document.getElementById('contact-buttons-container');
+  if(mainBtn && container){
+    mainBtn.addEventListener('click', function(){
+      if(container.style.display === 'none' || container.style.display === ''){
+        container.style.display = 'flex';
+      } else {
+        container.style.display = 'none';
+      }
+    });
+  }
+});
+</script>
+
+
+<style>
+#social-fixed {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 5000;
+}
+#social-fixed a {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #ffdb58;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease, background-color 0.3s ease;
+  text-decoration: none;
+}
+#social-fixed a:hover {
+  background-color: #f5c700;
+  transform: scale(1.1);
+}
+</style>
+<div id="social-fixed">
+  <a href="https://t.me/Pr0st0_Boginia" target="_blank" title="Telegram">💬</a>
+  <a href="https://www.facebook.com/profile.php?id=61579242658013" target="_blank" title="Facebook">📘</a>
+  <a href="https://www.instagram.com/ivan_sirko_ottaman/" target="_blank" title="Instagram">📸</a>
+  <a href="mailto:tanyagirlpretty@gmail.com" title="Email">✉️</a>
+</div>
+
+</body>
+</html>
